@@ -41,6 +41,7 @@ public class BasicGameApp implements Runnable {
 	public BufferStrategy bufferStrategy;
 	public Image astroPic;
 	public Image backgroundPic;
+	public Image astroidPic;
 
    //Declare the objects used in the program
    //These are things that are made up of more than one variable type
@@ -48,6 +49,7 @@ public class BasicGameApp implements Runnable {
 	public Astronaut astro2;
 	public Astronaut astro3;
 	public int randnumber;
+	public Astroid astroid1;
 
 
    // Main method definition
@@ -69,7 +71,8 @@ public class BasicGameApp implements Runnable {
        randnumber = (int)(Math.random() * 10)+1;
       //variable and objects
       //create (construct) the objects needed for the game and load up 
-		astroPic = Toolkit.getDefaultToolkit().getImage("astronaut.png");//load the picture
+		astroPic = Toolkit.getDefaultToolkit().getImage("astronaut.png");
+		astroidPic = Toolkit.getDefaultToolkit().getImage("Astroid.png");//load the picture
 		backgroundPic = Toolkit.getDefaultToolkit().getImage("Fortnite.jpg");
 		astro = new Astronaut(10,100);
 		astro2 = new Astronaut(300,10);
@@ -79,6 +82,8 @@ public class BasicGameApp implements Runnable {
 		astro2.dy= randnumber;
 		astro3.dx= randnumber;
 		astro3.dy= randnumber;
+	//	astroid1.dy= randnumber;
+		astroid1 = new Astroid((int)(Math.random() * 900),(int)(Math.random() * 600));
 
 
 		//todo: give astro2 a random number between [1-10]
@@ -115,6 +120,7 @@ public class BasicGameApp implements Runnable {
 		astro.move();
 		astro2.move();
 		astro3.move();
+		astroid1.move();
 	}
 
 	public void crashing(){
@@ -122,10 +128,10 @@ public class BasicGameApp implements Runnable {
 			System.out.println("crash");
 			astro.dx=-astro.dx;
 			astro2.dx=-astro2.dx;
-			astro.width= astro.width + 5;
-			astro.height=astro.height + 5;
-			astro2.width= astro2.width + 5;
-			astro2.height=astro2.height + 5;
+			astro.width= astro.width + 50;
+			astro.height=astro.height + 50;
+			astro2.width= astro2.width + 50;
+			astro2.height=astro2.height + 50;
 
 			astro.isCrashing = true;
 
@@ -188,7 +194,7 @@ public class BasicGameApp implements Runnable {
 		g.drawImage(astroPic, astro.xpos, astro.ypos, astro.width, astro.height, null);
 		g.drawImage(astroPic, astro2.xpos, astro2.ypos, astro2.width, astro2.height, null);
 		g.drawImage(astroPic, astro3.xpos, astro3.ypos, astro3.width, astro3.height, null);
-
+		g.drawImage(astroidPic, astroid1.xpos, astroid1.ypos, astroid1.width, astroid1.height, null);
 		g.dispose();
 
 		bufferStrategy.show();
