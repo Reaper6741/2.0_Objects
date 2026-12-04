@@ -32,7 +32,7 @@ public class Astroid {
         public Astroid(int pXpos, int pYpos) {
             xpos = pXpos;
             ypos = pYpos;
-            dx =1;
+            dx =3;
             dy =6;
             width = 50;
             height = 50;
@@ -43,11 +43,29 @@ public class Astroid {
 
         //The move method.  Everytime this is run (or "called") the hero's x position and y position change by dx and dy
         public void move() {
+           wrap();
             xpos = xpos + dx;
             ypos = ypos + dy;
             System.out.println(xpos);
             hitbox= new Rectangle(xpos, ypos, width, height);
 
+        }
+
+        public void wrap(){
+            System.out.println(ypos);
+            if(ypos > 700){
+               ypos =0;
+            }
+            if(ypos < 0){
+                ypos =699;
+            }
+            System.out.println(xpos);
+            if(xpos > 1000){
+                xpos =0;
+            }
+            if(xpos < 0){
+                xpos =999;
+            }
         }
 
 

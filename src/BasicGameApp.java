@@ -128,10 +128,10 @@ public class BasicGameApp implements Runnable {
 			System.out.println("crash");
 			astro.dx=-astro.dx;
 			astro2.dx=-astro2.dx;
-			astro.width= astro.width + 50;
-			astro.height=astro.height + 50;
-			astro2.width= astro2.width + 50;
-			astro2.height=astro2.height + 50;
+			astro.width= astro.width + 10;
+			astro.height=astro.height + 10;
+			astro2.width= astro2.width + 10;
+			astro2.height=astro2.height + 10;
 
 			astro.isCrashing = true;
 
